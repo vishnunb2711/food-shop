@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+   
+
+    <!-- HOME PAGE -->
+<div class="wrapper row0">
+  <div id="toper" class="hoc clear"></div>
+
+  <div class="f1_right">
+    <ul class="nospace">
+      <li id="searchform">
+       
+        <div>
+          <form action="{% url 'search' %}" method="get">
+            <fieldset>
+              <legend style ="color: blueviolet;">Quick Search:</legend>
+              <input type="text"  placeholder="Enter search term" name="q">
+              <button type="submit" class="fas fa-search">🔍</button>
+            </fieldset>
+          </form>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  /* Remove border and outline from search input */
+  input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background-color: #f1f1f1; /* soft background so text still visible */
+    font-size: 16px;
+  }
+
+  /* Optional: style the button */
+  button {
+    background: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }
+
+  fieldset {
+    border: none; /* removes the box line around the whole fieldset */
+  }
+
+
+</style>
+
+
+    <div id="home" class="page active">
+        <div class="container">
+        
+            <div class="content-wrapper">
+                <section class="hero glass">
+                    <div class="hero-image">
+                        <img src="{% static 'hm/images/food.jpg' %}" alt="Modern Technology Interaction" />
+                    </div>
+
+                    <div class="hero-content">
+                        <h1>Welcome to WEB Kitchen</h1>
+                        <p>Craving something yummy? 🍜<br>
+                           Tap. Pick. Eat.<br>
+                           With QuickBite, your favorite food is just a click away — hot, fresh, and delivered faster than ever!</p>
+                        <a href="#" class="cta-button" onclick="showPage('about')">Learn More</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+                
+                
+              
+<section class="features">
+  {% for i in pg.object_list %}
+    <div class="feature-card glass">
+      <a href="{{ i.get_url }}">
+        <img src="{{ i.img.url }}" alt="{{ i.name }}" style="height:250px; width:250px;">
+
+        <h1 class="heading">{{ i.name }}</h1>
+        <p>{{ i.desc|truncatewords:17 }}</p>
+
+        <p>Price: {{ i.price }}</p>
+        <p>Stock left: {{ i.stock }}</p>
+      </a>
+    </div>
+  {% endfor %}
+</section>
+<section>
+<center>
+<div class="paginator">               
+
+{% for p in pg.paginator.page_range %}
+  <a href="?page={{p}}"
+    class="btn btn-light btn-sm {% if pg.number == p %} active {% endif  %}">
+    page{{p}}
+  </a>
+
+</center>
+</div> 
+</section>  
+{% endfor %}
+<style>
+.dropbtn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+   
+  
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: #3e8e41;
+}
+</style>
+ <section>  
+    <div class="dropdown">
+       <button class="dropbtn">FILTER</button>
+        <div class="dropdown-content">
+          <a href="/">ALL</a>
+          {% for i in ct %}
+          <a href={{i.get_url}}>{{i.name}}</a>
+                      
+          {% endfor %}
+        </div>
+    </div>
+ </section>   
+ 
+
+</html>    
+{% endblock %}
+
+  

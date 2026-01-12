@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+ <section class="features">
+  {% for i in pr %}
+    <div class="feature-card glass">
+      <a href="{{ i.get_url }}">
+        <img src="{{ i.img.url }}" alt="{{ i.name }}" style="height:250px; width:250px;">
+
+        <h1 class="heading">{{ i.name }}</h1>
+        <p>{{ i.desc|truncatewords:17 }}</p>
+
+        <p>Price: {{ i.price }}</p>
+        <p>Stock left: {{ i.stock }}</p>
+      </a>
+    </div>
+  {% endfor %}
+</section>
+</html>
+
+            
+  
+
+
+
+
+
+</html>
+{% endblock %}
+  

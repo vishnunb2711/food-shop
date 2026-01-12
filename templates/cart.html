@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<html>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<body>
+
+    <h1>🛍️ Web-Kitchen Cart</h1>
+
+    <!-- Product Section -->
+    <h2>Available Products</h2>
+{% for i in ci %}
+    <!-- Product 1 -->
+	 <div class="item">
+		
+	 
+      <div class="container">
+	   <div class="image">
+        <a href="{% url 'cart_remove' i.prodt.id %}">  <i class="fa-solid fa-trash" style="font-size:20px;"></i></a>&nbsp;&nbsp;
+        <a href="{{i.prodt.get_url}}"> <img src="{{i.prodt.img.url}}" alt="{{i.prodt.name}}" width="150" height="150"></a>
+	   </div>	
+       
+	   <div class="description" style="color: azure;">
+         <p>{{i.prodt.name}}</p> 
+
+         <span class="price">
+            {{i.total}} </span>
+
+            <a href="{% url 'addcart' i.prodt.id %}"> 
+                <i class="fa fa-plus" style="font-size:14px;color: aquamarine;"></i>
+            </a>
+            &nbsp;&nbsp;{{i.quan}}&nbsp;&nbsp;
+
+                <a href="{% url 'cart_decrement' i.prodt.id %}">
+                    <i class="fa fa-minus" style="font-size:14px;color: darkmagenta;"></i>
+                </a>
+         
+         <p>{{i.prodt.price}}</p>           
+         
+         <br>
+	   </div>
+      </div> 
+    </div>
+{% endfor %} 
+    <hr>
+
+ 
+
+  
+
+    <!-- Cart Section -->
+    <h2>Your Cart</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+
+        <!-- Example items in cart -->
+        <tr>
+            <td>Waffle</td>
+            <td>$5</td>
+            <td>2</td>
+            <td>$10</td>
+        </tr>
+        <tr>
+            <td>Ice Cream</td>
+            <td>$3</td>
+            <td>1</td>
+            <td>$3</td>
+        </tr>
+    </table>
+
+    <p><b>Grand Total:</b> $13</p>
+
+    <form action="/checkout" method="post">
+        <button type="submit">Checkout</button>
+    </form>
+
+</body>
+</html>
+
+{% endblock %}

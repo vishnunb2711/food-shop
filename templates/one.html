@@ -1,0 +1,17 @@
+def cart_details(request, tot=0, count=0):
+    try:
+        ct = cartlist.objects.get(cart_id=c_id(request))
+        ct_items = items.objects.filter(cart=ct, active=True)
+
+        for i in ct_items:
+            tot += i.prodt.price * i.quan
+            count += i.quan
+
+    except ObjectDoesNotExist:
+        ct_items = []
+
+    return render(request, 'cart.html', {
+        'ci': ct_items,
+        'i': tot,
+        'cn': count
+    })
